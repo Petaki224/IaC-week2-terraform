@@ -1,0 +1,10 @@
+#cloud-config
+# eerst gaf dit een permission fout omdat user iac nog niet bestond,
+# met defer schrijft cloud-init het bestand pas aan het eind
+write_files:
+  - path: /home/${username}/hello.txt
+    content: |
+      Hello World
+    owner: ${username}:${username}
+    permissions: "0644"
+    defer: true
